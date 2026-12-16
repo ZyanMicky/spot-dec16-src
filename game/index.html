@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pippa's Toy Workshop — 8 Scenes · 56 Differences · 2.1× Zoom · Hints · Streaks · 3 Stars</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <h1 id="game-title">🧸 Pippa's Toy Workshop</h1>
+      <div id="feature-chips" aria-label="Game features">
+        <span>8 SCENES</span><span>56 DIFFERENCES</span><span>2.1× ZOOM</span><span>HINTS</span><span>STREAKS</span><span>3 STARS</span>
+      </div>
+    </div>
+    <div id="hud-center">
+      <div id="scene-name">Scene 1 · Toy Shelf</div>
+      <div id="counter-row"><strong id="left-count">7 LEFT</strong><span id="found-count">FOUND 0/7</span></div>
+      <div id="progress-track"><div id="progress-fill"></div></div>
+    </div>
+    <div id="hud-right">
+      <div class="hud-box"><label>TIME</label><strong id="timer">3:00</strong></div>
+      <div class="hud-box"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="hud-box streak"><label>STREAK</label><strong id="streak">×0 🔥</strong></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section class="panel-wrap" id="wrap-left">
+      <div class="panel-tag">◀ ORIGINAL</div>
+      <canvas id="panel-left" width="620" height="540" aria-label="Original picture, click a difference"></canvas>
+      <canvas class="zoom-lens" id="lens-left" width="220" height="220"></canvas>
+    </section>
+    <div id="vs-badge">VS</div>
+    <section class="panel-wrap" id="wrap-right">
+      <div class="panel-tag alt">CHANGED ▶</div>
+      <canvas id="panel-right" width="620" height="540" aria-label="Changed picture, click a difference"></canvas>
+      <canvas class="zoom-lens" id="lens-right" width="220" height="220"></canvas>
+    </section>
+    <div id="win-overlay" hidden>
+      <div id="win-card">
+        <div id="win-stars">★★★</div>
+        <h2 id="win-title">Scene Complete!</h2>
+        <p id="win-detail">All 7 differences found</p>
+        <div id="win-buttons">
+          <button id="btn-next" class="big-btn primary">Next Scene ▶</button>
+          <button id="btn-replay" class="big-btn">↻ Replay</button>
+        </div>
+      </div>
+    </div>
+    <div id="toast" hidden></div>
+  </main>
+
+  <footer id="controls">
+    <div id="control-buttons">
+      <button id="btn-hint" class="ctl-btn hint">💡 HINT <small id="hint-count">3 left · −150</small></button>
+      <button id="btn-zoom" class="ctl-btn">🔍 ZOOM 2.1× <small id="zoom-state">ON</small></button>
+      <button id="btn-pause" class="ctl-btn">⏸ PAUSE</button>
+      <button id="btn-restart" class="ctl-btn">↻ RESTART</button>
+      <div id="difficulty" role="group" aria-label="Difficulty">
+        <button data-diff="cozy">🌸 Cozy 5</button>
+        <button data-diff="standard" class="active">⭐ Standard 7</button>
+        <button data-diff="expert">🏆 Expert 9</button>
+      </div>
+    </div>
+    <nav id="gallery" aria-label="Scene gallery, keys 1 to 8"></nav>
+    <div id="help-line">Click either picture · <b>H</b> hint · <b>Z</b> zoom · <b>1–8</b> scene · <b>←↑↓→</b> crosshair · <b>Enter</b> mark · <b>P</b> pause · wrong click −5s</div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
